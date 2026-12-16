@@ -1,0 +1,16 @@
+{
+  "name": "pcb-diff-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action that comments before/after drawings of changed KiCad boards on pull requests",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "1.2.21",
+    "typescript": "5.9.2"
+  }
+}

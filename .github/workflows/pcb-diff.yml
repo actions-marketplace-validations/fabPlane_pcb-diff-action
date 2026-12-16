@@ -1,0 +1,36 @@
+# Runs this action on its own example boards, so every pull request here shows a real report.
+name: PCB diff
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: Revision to compare from
+        required: true
+        type: string
+      head:
+        description: Revision to compare to (defaults to the selected branch)
+        required: false
+        type: string
+
+concurrency:
+  group: pcb-diff-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write # push drawings to the pcb-diff-assets branch
+  pull-requests: write # keep the report comment up to date
+
+jobs:
+  diff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ./
+        with:
+          base: ${{ inputs.base }}
+          head: ${{ inputs.head }}
